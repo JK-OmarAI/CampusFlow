@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle indigo-violet crest tile centered in adaptive safe zone -->
+    <path android:pathData="M30,22 L78,22 Q86,22 86,30 L86,78 Q86,86 78,86 L30,86 Q22,86 22,78 L22,30 Q22,22 30,22 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="22"
+                android:startY="22"
+                android:endX="86"
+                android:endY="86"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#6366F1" />
+                <item android:offset="1.0" android:color="#8B5CF6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Stylized academic mortarboard diamond -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,32 L76,45 L54,58 L32,45 Z" />
+
+    <!-- Flowing academic progress / open-book arc -->
+    <path
+        android:pathData="M35,63 Q54,78 73,63"
+        android:strokeColor="#F8FAFC"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- Emerald achievement highlight node -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M74,50 A5.2,5.2 0 1,1 73.99,50 Z" />
+</vector>
