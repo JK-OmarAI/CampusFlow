@@ -1,14 +1,25 @@
 # CampusFlow — University Student Companion
 
+![Weighted GPA fixture. CS 301 at grade A adds 12 points, CS 240 at B adds 12 and DES 215 at A minus adds 11.1. 35.1 points over ten credits gives 3.51.](docs/overview.png)
+
 CampusFlow helps students track their timetable, deadlines, attendance, GPA and study time in one Android app. The planner works offline in English and Arabic. Select **Continue with Demo Student** to try the sample records, or register a local account to start with an empty planner.
 
+## Check the GPA example
+
+The [weighted GPA test](test/gpa_and_schedule_test.dart) uses 3 credits at A, 4 at B and 3 at A−. Together they earn 35.1 quality points. Dividing by 10 credits gives **3.51**. The [calculator](lib/core/utils/gpa_scale.dart) skips invalid grades and nonpositive credit hours.
+
 ## Screenshots
+
+<details>
+<summary>View the original dashboard and tools in the app’s own colors</summary>
 
 These two Flutter widget captures show the demo account in dark mode at 390 × 844 logical pixels. The test harness rendered the actual app with Roboto and Material icons. Dates and progress reflect the sample data at capture time.
 
 | Dashboard | Student Tools |
 | --- | --- |
 | <img src="docs/dashboard.png" width="300" alt="Dashboard showing weekly progress, GPA and quick actions"> | <img src="docs/tools.png" width="300" alt="Five tools for GPA, focus, book search, analytics and settings"> |
+
+</details>
 
 ## Packages
 
