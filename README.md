@@ -4,6 +4,29 @@
 
 CampusFlow helps students track their timetable, deadlines, attendance, GPA and study time in one Android app. The planner works offline in English and Arabic. Select **Continue with Demo Student** to try the sample records, or register a local account to start with an empty planner.
 
+<!-- BW-VA1 -->
+## Workflow map
+
+The calculator reads course data into editable rows. Changing a scenario does not rewrite course grades.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/visual-architecture/workflow-dark.png">
+  <img src="docs/visual-architecture/workflow-light.png" alt="CampusFlow · Courses → GPA editor → Weight grades → GPA banner" width="100%">
+</picture>
+
+[Light SVG](docs/visual-architecture/workflow-light.svg) · [Dark SVG](docs/visual-architecture/workflow-dark.svg) · [Source references](docs/visual-architecture/SOURCES.md) · [Editable data](docs/visual-architecture/diagram.json)
+
+<details>
+<summary>System architecture</summary>
+
+![CampusFlow components and boundaries](docs/visual-architecture/architecture.png)
+
+[Open architecture SVG](docs/visual-architecture/architecture.svg)
+
+</details>
+
+<!-- /BW-VA1 -->
+
 ## Check the GPA example
 
 The [weighted GPA test](test/gpa_and_schedule_test.dart) uses 3 credits at A, 4 at B and 3 at A−. Together they earn 35.1 quality points. Dividing by 10 credits gives **3.51**. The [calculator](lib/core/utils/gpa_scale.dart) skips invalid grades and nonpositive credit hours.

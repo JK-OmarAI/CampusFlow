@@ -1,0 +1,258 @@
+{
+  "title": "CampusFlow",
+  "context": "FLUTTER  /  GPA CALCULATOR",
+  "summary": "The calculator reads course data into editable rows. Changing a scenario does not rewrite course grades.",
+  "references": {
+    "1": {
+      "title": "Local state",
+      "spans": [
+        {
+          "file": "lib/routing/app_router.dart",
+          "start": 53,
+          "end": 75
+        },
+        {
+          "file": "lib/providers/courses_provider.dart",
+          "start": 18,
+          "end": 38
+        },
+        {
+          "file": "lib/services/storage_service.dart",
+          "start": 16,
+          "end": 34
+        }
+      ]
+    },
+    "2": {
+      "title": "Calculator",
+      "spans": [
+        {
+          "file": "lib/screens/tools/gpa_calculator_screen.dart",
+          "start": 47,
+          "end": 105
+        },
+        {
+          "file": "lib/screens/tools/gpa_calculator_screen.dart",
+          "start": 184,
+          "end": 237
+        }
+      ]
+    },
+    "3": {
+      "title": "Grade scale",
+      "spans": [
+        {
+          "file": "lib/core/utils/gpa_scale.dart",
+          "start": 23,
+          "end": 44
+        }
+      ]
+    },
+    "4": {
+      "title": "Book search",
+      "spans": [
+        {
+          "file": "lib/providers/library_provider.dart",
+          "start": 1,
+          "end": 199
+        },
+        {
+          "file": "lib/services/library_api_service.dart",
+          "start": 23,
+          "end": 114
+        },
+        {
+          "file": "lib/screens/tools/library_screen.dart",
+          "start": 1,
+          "end": 476
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "icon": "book",
+      "label": "Courses",
+      "detail": "Load enrolled rows",
+      "sources": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "icon": "grid",
+      "label": "GPA editor",
+      "detail": "Read grade and hours",
+      "sources": [
+        "2"
+      ]
+    },
+    {
+      "icon": "calc",
+      "label": "Weight grades",
+      "detail": "Points times credits",
+      "sources": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "icon": "chart",
+      "label": "GPA banner",
+      "detail": "Divide by credits",
+      "sources": [
+        "2",
+        "3"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "parent": 0,
+      "condition": "Read or edit",
+      "icon": "db",
+      "label": "Local courses",
+      "detail": "User-scoped keys",
+      "sources": [
+        "1"
+      ]
+    },
+    {
+      "parent": 1,
+      "condition": "Missing grade",
+      "icon": "sliders",
+      "label": "Skip row",
+      "detail": "Require positive hours",
+      "sources": [
+        "2"
+      ]
+    },
+    {
+      "parent": 2,
+      "condition": "Unknown grade",
+      "icon": "search",
+      "label": "Skip entry",
+      "detail": "No grade points",
+      "sources": [
+        "3"
+      ]
+    },
+    {
+      "parent": 3,
+      "condition": "Zero credits",
+      "icon": "calc",
+      "label": "Return zero",
+      "detail": "No division",
+      "sources": [
+        "3"
+      ]
+    }
+  ],
+  "routes": [],
+  "architecture": [
+    {
+      "name": "Course storage",
+      "nodes": [
+        {
+          "icon": "person",
+          "label": "Flutter screens",
+          "detail": "Edit a course",
+          "sources": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "icon": "flow",
+          "label": "Riverpod",
+          "detail": "Update course state",
+          "sources": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "icon": "db",
+          "label": "SharedPreferences",
+          "detail": "User-scoped JSON",
+          "sources": [
+            "1",
+            "2"
+          ]
+        }
+      ],
+      "note": "The course provider restores the previous state when storage raises an error."
+    },
+    {
+      "name": "Library search",
+      "nodes": [
+        {
+          "icon": "search",
+          "label": "Search field",
+          "detail": "Enter a title",
+          "sources": [
+            "4"
+          ]
+        },
+        {
+          "icon": "flow",
+          "label": "Library provider",
+          "detail": "Track request order",
+          "sources": [
+            "4"
+          ]
+        },
+        {
+          "icon": "book",
+          "label": "Open Library",
+          "detail": "Fetch results via Dio",
+          "sources": [
+            "4"
+          ]
+        }
+      ],
+      "note": "Old responses are ignored. A user can choose offline samples after a search failure."
+    }
+  ],
+  "social": {
+    "icon": "book",
+    "title": [
+      "What counts",
+      "toward your GPA?"
+    ],
+    "items": [
+      {
+        "icon": "book",
+        "label": "Load your courses",
+        "detail": "Start with the grades you have.",
+        "sources": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "icon": "sliders",
+        "label": "Try a different grade",
+        "detail": "Adjust a row in the calculator.",
+        "sources": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "icon": "calc",
+        "label": "See the weighted result",
+        "detail": "Only graded credits count toward GPA.",
+        "sources": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    ]
+  },
+  "revision": "22ee25ae3b5b018bb366b181f6159dc865532b4f",
+  "visibility": "Public"
+}
