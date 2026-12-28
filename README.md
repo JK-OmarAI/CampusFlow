@@ -9,12 +9,9 @@ CampusFlow helps students track their timetable, deadlines, attendance, GPA and 
 
 The calculator reads course data into editable rows. Changing a scenario does not rewrite course grades.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/visual-architecture/workflow-dark.png">
-  <img src="docs/visual-architecture/workflow-light.png" alt="CampusFlow · Courses → GPA editor → Weight grades → GPA banner" width="100%">
-</picture>
+<img src="docs/visual-architecture/workflow-dark.png" alt="CampusFlow · Courses → GPA editor → Weight grades → GPA banner" width="100%">
 
-[Light SVG](docs/visual-architecture/workflow-light.svg) · [Dark SVG](docs/visual-architecture/workflow-dark.svg) · [Source references](docs/visual-architecture/SOURCES.md) · [Editable data](docs/visual-architecture/diagram.json)
+[BLACKWALL SVG](docs/visual-architecture/workflow-dark.svg) · [Source references](docs/visual-architecture/SOURCES.md) · [Editable data](docs/visual-architecture/diagram.json)
 
 <details>
 <summary>System architecture</summary>
